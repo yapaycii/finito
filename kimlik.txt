@@ -1,0 +1,7 @@
+# Programın adı, dosya adı, logosu ve sürümü yalnız burada. Değiştirince: python paketleme/paketle.py
+# eski: önceki adlar (virgülle). O adla kalmış ayarlar ve açılış kısayolu yeni ada taşınır.
+ad=Finito
+dosya=Finito
+logo=finito
+surum=1.1.0
+eski=Çaycı,cayci

@@ -1,0 +1,60 @@
+// Kaynak: uygulamalar/ortak/tasarim/uret.py. Bu dosyayı elle değiştirme.
+// Her biri 24x24 kutuda çizgi: <Path Data=... Stroke=... StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+static class Ikonlar
+{
+    public const string Ayarlar = "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z";
+    public const string Indir = "M12 4v11M7 10.5l5 5 5-5M5 20h14";
+    public const string Ev = "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z";
+    public const string Tarih = "M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-11a2.5 2.5 0 0 1 2.5 -2.5zM3 10h18M8 2.5V7M16 2.5V7";
+    public const string Not = "M7.5 3h9a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1 -2.5 2.5h-9a2.5 2.5 0 0 1 -2.5 -2.5v-13a2.5 2.5 0 0 1 2.5 -2.5zM9 8h6M9 12h6M9 16h3";
+    public const string Grafik = "M5 20v-6M12 20V5M19 20v-9";
+    public const string Posta = "M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-9a2.5 2.5 0 0 1 2.5 -2.5zM4 7.5l8 6 8-6";
+    public const string Liste = "M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.01M4 12h.01M4 18h.01";
+    public const string Ofis = "M6 4h12a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-7a2 2 0 0 1 2 -2zM12 15v5M8 20h8";
+    public const string Video = "M6 5h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3zM10 9.2v5.6l4.8-2.8z";
+    public const string Abonelik = "M4 11a8 8 0 0 1 14-4.5L20 8.5M20 4v4.5h-4.5M20 13a8 8 0 0 1-14 4.5L4 15.5M4 20v-4.5h4.5";
+    public const string Grup = "M4 6h16M4 12h10M4 18h6";
+    public const string Ekle = "M12 5v14M5 12h14";
+    public const string Tamam = "M5 12.5l4.5 4.5L19 7.5";
+    public const string Kapat = "M6 6l12 12M18 6L6 18";
+    public const string Geri = "M14.5 6l-6 6 6 6";
+    public const string Ileri = "M9.5 6l6 6-6 6";
+    public const string Asagi = "M6 9.5l6 6 6-6";
+    public const string Ara = "M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0zM15.5 15.5L20.5 20.5";
+    public const string Ac = "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5";
+    public const string Duzenle = "M4 20l1-4.5L16.5 4a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19zM14 6.5l3.5 3.5";
+    public const string Sil = "M4 6.5h16M9 6.5V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 6.5l1 13a1.5 1.5 0 0 0 1.5 1.4h7a1.5 1.5 0 0 0 1.5-1.4l1-13M10 11v5.5M14 11v5.500";
+    public const string Kopyala = "M10.5 8h8a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1 -2.5 2.5h-8a2.5 2.5 0 0 1 -2.5 -2.5v-8a2.5 2.5 0 0 1 2.5 -2.5zM4.5 16A1.5 1.5 0 0 1 3 14.5v-9A2.5 2.5 0 0 1 5.5 3h9A1.500 1.500 0 0 1 16 4.500";
+    public const string GeriAl = "M4 9h10.5a5.500 5.500 0 0 1 0 11H8M8 5L4 9l4 4";
+    public const string Yenile = "M20 12a8 8 0 1 1-2.500-5.800L20 8.500M20 4v4.500h-4.500";
+    public const string Bilgi = "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM12 11v5M12 8h.01";
+    public const string Soru = "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM9.500 9.500a2.500 2.500 0 1 1 3.700 2.200c-.8.500-1.200 1-1.200 1.800M12 16.500h.01";
+    public const string Dil = "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM3 12h18M12 3c5 5.500 5 12.500 0 18c-5-5.500-5-12.500 0-18z";
+    public const string GorevGorunumu = "M5 7h7a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2zM17 7h1.500a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H17";
+    public const string Masaustu = "M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2zM12 16v4M8 20h8";
+    public const string GorevYoneticisi = "M3 12h4l2.500-7 5 14 2.500-7h4";
+    public const string Cik = "M12 3v8M7 6a8 8 0 1 0 10 0";
+    public const string Sabitle = "M12 16v5M8 3h8l-1 7 3 3v3H6v-3l3-3z";
+    public const string Kaldir = "M12 16v5M8 3h8l-1 7 3 3v3H6v-3l3-3zM4 4l16 16";
+    public const string KlasorAc = "M3 17V7a2 2 0 0 1 2-2h4l2 2.500h7a2 2 0 0 1 2 2V11M3 17l2.500-5a2 2 0 0 1 1.800-1H20.500a1 1 0 0 1 .9 1.400L19 17.900a2 2 0 0 1-1.800 1.100H5a2 2 0 0 1-2-2z";
+    public const string AdDegistir = "M12 7H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h7M18 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1M15 4v16M13 4h4M13 20h4";
+    public const string Dagit = "M4.5 3h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-4a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5zM15.5 3h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-4a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5zM4.5 14h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-4a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5zM15.5 14h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-4a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5z";
+    public const string Belge = "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5";
+    public const string Klasor = "M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z";
+    public const string Gorev = "M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3zM8.500 12.500l2.500 2.500 4.500-5";
+    public const string Pano = "M9 4.500H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6.500a2 2 0 0 0-2-2h-2M10 3h4a1 1 0 0 1 1 1v1.5a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-1.5a1 1 0 0 1 1 -1z";
+    public const string Cekmece = "M3 13l3-8h12l3 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 13h5l1.500 2.500h5L16 13h5";
+    public const string Sekmeler = "M3 18V7a2 2 0 0 1 2-2h5v4h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM10 5h5v4";
+    public const string Karistirici = "M4 7h9M17 7h3M4 17h3M11 17h9M13 7a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM7 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z";
+    public const string Ses = "M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11";
+    public const string Ag = "M2.500 9.500a14 14 0 0 1 19 0M5.500 13a9.500 9.500 0 0 1 13 0M8.700 16.300a5 5 0 0 1 6.600 0M12 19.500h.01";
+    public const string Pil = "M4.5 7.5h12a2 2 0 0 1 2 2v5a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-5a2 2 0 0 1 2 -2zM21.500 10.500v3M5.500 10.500v3M8.500 10.500v3";
+    public const string Bildirim = "M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15zM10 20.500a2.200 2.200 0 0 0 4 0";
+    public const string Resim = "M5.5 4h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-11a2.5 2.5 0 0 1 2.5 -2.5zM4 17l5-5 4 4 2.5-2.5 5 5M14 9a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z";
+    public const string Baglanti = "M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7L11.8 6.500M14 10a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.3-1.3";
+    public const string Garanti = "M12 3l7.5 2.500V11c0 5-3.200 8.300-7.500 10-4.300-1.700-7.500-5-7.500-10V5.500zM8.500 12l2.500 2.500 4.500-5";
+    public const string Fatura = "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6";
+    public const string Kimlik = "M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-9a2.5 2.5 0 0 1 2.5 -2.5zM6.5 10.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM5.500 16a3 3 0 0 1 6 0M14.500 10h3.500M14.500 14h3.500";
+    public const string Arac = "M4 17v-4.500L6 7.300A2 2 0 0 1 7.900 6h8.200a2 2 0 0 1 1.900 1.300l2 5.200V17zM4 12.500h16M6 17v2M18 17v2M7.500 14.800h.01M16.500 14.800h.01";
+    public const string Saglik = "M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.700C20 15 12 20 12 20z";
+}
