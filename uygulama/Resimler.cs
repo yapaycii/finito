@@ -14,7 +14,7 @@ using Wic = System.Windows.Media.Imaging;
 static class Resimler {
     public const int EnCok = 24; const int Boy = 300, En = 360, GifKare = 40; const long EnBuyuk = 40L << 20;
     static readonly Regex Desen = new Regex(@"^(r[0-9a-f]+)(?:_(\d{1,2})_(\d{1,4}))?\.png$");
-    static string Klasor { get { return Path.Combine(Ayar.Klasor, "resimler"); } } static string AdDosya { get { return Path.Combine(Klasor, "adlar.txt"); } }
+    static string Klasor { get { return Path.Combine(Ayar.Klasor, Ayar.Ad("resimler", "pictures")); } } static string AdDosya { get { return Path.Combine(Klasor, Ayar.Ad("adlar.txt", "names.txt")); } }
     class Uygunsuz : Exception { public Uygunsuz(string tr, string en) : base(Soz.S(tr, en)) { } }
     static bool Dosyadan(Exception e) { return e is IOException || e is UnauthorizedAccessException; }
 
@@ -32,7 +32,7 @@ static class Resimler {
     public static string Duzelt(string ad) { ad = new string((ad ?? "").Select(c => char.IsControl(c) ? ' ' : c).ToArray()).Trim(); return ad.Length > 24 ? ad.Substring(0, char.IsHighSurrogate(ad[23]) ? 23 : 24).Trim() : ad; }
     public static bool Adla(string id, string ad) { try { var A = Adlar(); A[id] = Duzelt(ad); File.WriteAllLines(AdDosya, A.Select(p => p.Key + "=" + p.Value)); return true; } catch (Exception e) { if (!Dosyadan(e)) throw; return false; } }
     public static bool Sil(Figur f) { f.Birak(); try { File.Delete(f.Dosya); var A = Adlar(); if (A.Remove(f.Ad)) File.WriteAllLines(AdDosya, A.Select(p => p.Key + "=" + p.Value)); return true; } catch (Exception e) { if (!Dosyadan(e)) throw; return false; } }
-    public static void HepsiniSil() { try { if (!Directory.Exists(Klasor)) return; foreach (var y in Directory.GetFiles(Klasor)) if (Desen.IsMatch(Path.GetFileName(y)) || Path.GetFileName(y) == "adlar.txt") File.Delete(y); if (!Directory.EnumerateFileSystemEntries(Klasor).Any()) Directory.Delete(Klasor); } catch (Exception e) { if (!Dosyadan(e)) throw; } }
+    public static void HepsiniSil() { try { if (!Directory.Exists(Klasor)) return; foreach (var y in Directory.GetFiles(Klasor)) if (Desen.IsMatch(Path.GetFileName(y)) || y == AdDosya) File.Delete(y); if (!Directory.EnumerateFileSystemEntries(Klasor).Any()) Directory.Delete(Klasor); } catch (Exception e) { if (!Dosyadan(e)) throw; } }
 
     // Eklenirse null döner ve id dolar; olmazsa kullanıcıya söylenecek cümle.
     public static string Ekle(string yol, out string id) {

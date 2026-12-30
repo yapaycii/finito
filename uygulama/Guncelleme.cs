@@ -29,7 +29,7 @@ static class Guncelleme {
     public static Yeni Bak() { return Oku(System.Text.Encoding.UTF8.GetString(Indir(Son, 10000)), new Version(Kimlik.Surum)); }   // yeni sürüm yoksa null
     public static Yeni Oku(string json, Version simdi) {
         var m = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(json); var v = new Version(((string)m["tag_name"]).TrimStart('v')); if (v <= simdi) return null;
-        var d = ((System.Collections.IEnumerable)m["assets"]).Cast<Dictionary<string, object>>().First(x => (string)x["name"] == Kimlik.Dosya + ".zip"); string adres = (string)d["browser_download_url"], ozet = (string)d["digest"];
+        var d = ((System.Collections.IEnumerable)m["assets"]).Cast<Dictionary<string, object>>().First(x => (string)x["name"] == Kimlik.Paket); string adres = (string)d["browser_download_url"], ozet = (string)d["digest"];
         if (!adres.StartsWith(Indirme, StringComparison.OrdinalIgnoreCase) || !ozet.StartsWith("sha256:")) throw new InvalidDataException(); return new Yeni { Surum = v, Adres = adres, Ozet = ozet.Substring(7) };
     }
     static byte[] Indir(string adres, int sure) {

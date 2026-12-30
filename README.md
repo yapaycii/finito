@@ -13,7 +13,8 @@ Bağımsız bir programdır, Anthropic'in ürünü değildir.
 1. **[Finito.zip dosyasını indir](https://github.com/yapaycii/finito/releases/latest/download/Finito.zip)**.
 2. İnen zip'e sağ tıkla, **Tümünü ayıkla**'yı seç ve klasörü kalacağı yere koy.
 3. **Finito** dosyasına çift tıkla, köşende duracak şeyi seç. Başka bir şey kurmak gerekmez; Başlat menüsüne ve masaüstüne kısayolunu kendisi ekler.
-4. İngilizce açılır. Türkçe için sağ üstteki dişliye bas, **Language** satırından seç.
+
+Bu paket baştan sona Türkçedir. İngilizce paket ayrı dosyadır: [Finito-English.zip](https://github.com/yapaycii/finito/releases/latest/download/Finito-English.zip). Dil Ayarlar'dan da değişir; güncelleme dilini ve ayarlarını değiştirmez.
 
 Windows "bilgisayarınız korundu" derse **Ek bilgi**'ye, sonra **Yine de çalıştır**'a tıkla; dosya imzasız olduğu için bu uyarı çıkabilir. Claude Code gerekir (terminal ya da masaüstü uygulamasının Code sekmesi); claude.ai sohbetini görmez.
 
@@ -31,7 +32,7 @@ Yeni sürüm çıkınca pencerenin üstünde yeşil **Güncelle** düğmesi beli
 
 ## Geliştirme
 
-Windows'un kendi derleyicisi yeter: `python paketleme/derle.py`. Testler: `Finito.exe --test --ayar=<boş klasör>` (sonuç `test.txt`). Açık programın yanında deneme: `--ad=Deneme --ayar=<klasör> --oturumlar=<klasör>`. Paket: `python paketleme/paketle.py`. Ad, logo ve sürüm yalnız [kimlik.txt](kimlik.txt) içinde. Yeni hazır şekil: [cizim/bardaklar/KAYNAK.md](cizim/bardaklar/KAYNAK.md).
+Windows'un kendi derleyicisi yeter: `python paketleme/derle.py`. Testler: `Finito.exe --test --ayar=<boş klasör>` (sonuç `test.txt`). Açık programın yanında deneme: `--ad=Deneme --ayar=<klasör> --oturumlar=<klasör>`. İki paket (Türkçe ve İngilizce): `python paketleme/paketle.py`; ikisi de aynı sürüme eklenir. Ad, logo ve sürüm yalnız [kimlik.txt](kimlik.txt) içinde. Yeni hazır şekil: [cizim/bardaklar/KAYNAK.md](cizim/bardaklar/KAYNAK.md).
 
 ## Açık kaynak
 
@@ -45,7 +46,7 @@ Bardak çizimleri kamu malı (CC0), kaynakları [KAYNAK.md](cizim/bardaklar/KAYN
 
 A little something sits in the corner of your screen while Claude Code works: a glass of tea, a rocket or your own picture. It fills up as the job goes on, taps the table when it's done, and shows a "?" when Claude is waiting for you.
 
-**[Download Finito.zip](https://github.com/yapaycii/finito/releases/latest/download/Finito.zip)**, extract it to where it will stay, then double-click **Finito**. For Windows; needs Claude Code (terminal, or the Code tab in the desktop app). It adds its own Start menu and desktop shortcuts once. If Windows says it protected your PC, choose **More info**, then **Run anyway**; the file isn't signed.
+**[Download Finito-English.zip](https://github.com/yapaycii/finito/releases/latest/download/Finito-English.zip)**, extract it to where it will stay, then double-click **Finito**. For Windows; needs Claude Code (terminal, or the Code tab in the desktop app). It adds its own Start menu and desktop shortcuts once. If Windows says it protected your PC, choose **More info**, then **Run anyway**; the file isn't signed.
 
 It reads only whether Claude Code is working, waiting or idle, from Claude Code's own status files. It never reads your chats and never changes Claude's settings. Once a day it asks GitHub for the latest version number and sends nothing about you; you can turn that off in Settings. To remove it, use **Settings > Uninstall the app**, then delete the folder.
 

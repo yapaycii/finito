@@ -3,5 +3,5 @@
 ad=Finito
 dosya=Finito
 logo=finito
-surum=1.1.0
+surum=1.2.0
 eski=Çaycı,cayci
